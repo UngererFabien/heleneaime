@@ -1,0 +1,6 @@
+# Raw photos, scan and recording stay on this machine (they carry GPS data)
+originals/
+.demo/
+.venv/
+__pycache__/
+.DS_Store

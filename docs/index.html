@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noimageindex">
+<meta name="theme-color" content="#0b0908">
+<title>Écoute</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><path fill='%23e9b98a' d='M16 28C5 20 3 14 3 10a6.5 6.5 0 0 1 13-1 6.5 6.5 0 0 1 13 1c0 4-2 10-13 18z'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-stage="listen">
+<canvas id="mosaic" tabindex="-1" role="img" aria-label="L’échographie du bébé, faite de nos photos"></canvas>
+
+<main id="gate">
+  <canvas id="heart" aria-hidden="true"></canvas>
+  <button id="listen" type="button" aria-label="Écouter le cœur"></button>
+  <form id="ask" autocomplete="off" inert>
+    <label for="date" id="question"></label>
+    <div id="field">
+      <input id="date" type="text" inputmode="numeric" maxlength="12" autocomplete="off" aria-describedby="message">
+      <div id="slots" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+    <p id="message" role="status"></p>
+  </form>
+</main>
+
+<p id="closing" aria-live="polite"></p>
+
+<dialog id="photo"><button type="button" aria-label="Fermer la photo"><img alt=""><span></span></button></dialog>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

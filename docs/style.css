@@ -1,0 +1,67 @@
+:root {
+  --dark: #0b0908;
+  --grain: #e9b98a;   /* the amber tint of an ultrasound print */
+  --light: #f6e9da;
+  --serif: "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, serif;
+}
+* { box-sizing: border-box; margin: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--dark); color: var(--light); }
+body { font-family: var(--serif); -webkit-font-smoothing: antialiased; overscroll-behavior: none; }
+button, input { font: inherit; color: inherit; background: none; border: 0; }
+button { cursor: pointer; }
+:focus-visible { outline: 1px solid var(--grain); outline-offset: 6px; }
+[hidden] { display: none !important; }
+
+#mosaic, #gate, #heart { position: fixed; inset: 0; width: 100%; height: 100%; }
+#mosaic { touch-action: none; opacity: 0; transition: opacity 1.4s; outline: none; cursor: grab; }
+#mosaic:active { cursor: grabbing; }
+[data-stage="mosaic"] #mosaic { opacity: 1; }
+
+#gate { transition: opacity 1.2s, visibility 0s 1.2s; }
+[data-stage="mosaic"] #gate { opacity: 0; visibility: hidden; }
+
+#listen {
+  position: absolute; inset: 0; width: 100%;
+  outline-offset: -12px; transition: opacity .8s, visibility 0s .8s;
+}
+body:not([data-stage="listen"]) #listen { opacity: 0; visibility: hidden; }
+
+#ask {
+  position: absolute; inset: 0; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 1.6rem; padding: 1.5rem;
+  opacity: 0; transition: opacity 1.8s; text-align: center;
+}
+[data-stage="ask"] #ask { opacity: 1; }
+#question { font-size: clamp(2rem, 7vw, 3.6rem); line-height: 1.1; text-wrap: balance; text-shadow: 0 0 30px var(--dark); }
+#field { position: relative; }
+/* the real input sits invisibly over the drawn digits */
+#date { position: absolute; inset: -.6rem; width: calc(100% + 1.2rem); opacity: 0; font-size: 16px; cursor: text; }
+#slots { display: flex; gap: clamp(.9rem, 4vw, 1.6rem); font-size: clamp(2rem, 8vw, 3.2rem); font-variant-numeric: lining-nums tabular-nums; }
+#slots span { min-width: 2.1ch; padding: 0 .1em .08em; border-bottom: 1px solid rgb(233 185 138 / .45); text-shadow: 0 0 20px var(--dark); transition: border-color .3s; }
+#date:focus ~ #slots span.now { border-color: var(--light); }
+#message { min-height: 1.5em; font-style: italic; font-size: 1.1rem; text-shadow: 0 0 14px var(--dark), 0 0 6px var(--dark); }
+.no #slots { animation: no .5s; }
+@keyframes no { 20%, 60% { transform: translateX(-7px); } 40%, 80% { transform: translateX(7px); } }
+
+#closing {
+  position: fixed; left: 0; right: 0; padding: 0 1.5rem; text-align: center; pointer-events: none;
+  opacity: 0; transition: opacity 2s; text-shadow: 0 0 18px #000, 0 0 6px #000, 0 1px 2px #000;
+}
+#closing { bottom: calc(3rem + env(safe-area-inset-bottom)); font-size: clamp(1.5rem, 5vw, 2.4rem); text-wrap: balance; }
+#closing::before {
+  content: ""; position: absolute; z-index: -1; left: 0; right: 0; top: -5rem; bottom: -8rem;
+  background: linear-gradient(transparent, rgb(8 5 3 / .78) 60%);
+}
+#closing.show { opacity: 1; }
+
+dialog { margin: auto; padding: 0; border: 0; background: none; color: var(--light); max-width: 100vw; max-height: 100dvh; }
+dialog::backdrop { background: rgb(8 6 5 / .88); }
+dialog button { display: block; cursor: zoom-out; padding: 0; outline-offset: -4px; }
+dialog img { display: block; max-width: 94vw; max-height: 86dvh; }
+dialog span { display: block; padding-top: .7rem; font-size: 1.05rem; min-height: 2.2rem; }
+dialog[open] { animation: open .3s ease-out; }
+@keyframes open { from { opacity: 0; transform: scale(.96); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .no #slots, dialog[open] { animation: none; }
+}
